@@ -73,8 +73,11 @@ function init(cfg) {
     state.loading = true; state.error = false;
     if (state.noteEl) { state.noteEl.textContent = '（読み込み中…）'; state.noteEl.className = 'layer-note loading'; }
     loadQueue.push(state);
-    /* 小さいレイヤ（注記のある路線網等）を先に読み、大容量FGBで枠を塞がない */
+    /* 注記レイヤ（幅員数値等）を最優先で読み、大容量FGBで枠を塞がない。
+       次に小さいレイヤを先に読む */
     loadQueue.sort(function (a, b) {
+      var aa = a.def.isAnnotation ? 0 : 1, ba = b.def.isAnnotation ? 0 : 1;
+      if (aa !== ba) return aa - ba;
       var dz = (a.def.minZoom || 0) - (b.def.minZoom || 0);
       return dz !== 0 ? dz : (a.def.sizeBytes || 0) - (b.def.sizeBytes || 0);
     });
@@ -128,9 +131,12 @@ function init(cfg) {
     var b = map.getBounds().pad(0.3);
     var rect = { minX: b.getWest(), minY: b.getSouth(), maxX: b.getEast(), maxY: b.getNorth() };
     var features = [];
+    /* 接続が止まったまま同時取得の枠を塞がないよう全体にタイムアウトを付ける */
+    var deadline = Date.now() + 60000;
     for await (var f of flatgeobuf.deserialize(dataUrl(state.def.fgbUrl, source), rect)) {
       features.push(f);
       if (features.length >= 60000) break;
+      if (Date.now() > deadline) throw new Error('FGB timeout');
     }
     state.data = { type: 'FeatureCollection', features: features };
     state._fgbBounds = b;
@@ -291,7 +297,8 @@ function init(cfg) {
   }
   function lineStyle(sym, props, zoom) {
     var ppm = pxPerMeter(zoom);
-    var weight = sym.weightM != null ? clamp(sym.weightM * ppm, 1, 40) : (sym.weightPx || 2);
+    /* QGISの0.1〜0.15MMは0.38〜0.57pxで画面では見えないため、線がある場合は最小1pxにする（weightPx 0は輪郭なしのまま） */
+    var weight = sym.weightM != null ? clamp(sym.weightM * ppm, 1, 40) : (sym.weightPx > 0 ? Math.max(1, sym.weightPx) : 0);
     var style = {
       color: resolveColor(sym.color, props) || '#000000',
       weight: weight,
@@ -616,8 +623,9 @@ function init(cfg) {
   map.on('moveend zoomend', function () {
     refreshAll();
     states.forEach(function (s) {
-      if (s._fgbBounds && s.checked && !s.loading && !s._fgbBounds.contains(map.getBounds())) { /* 読み込み中は破棄・再投入しない */
-        s.data = null; loadLayer(s);
+      if (s._fgbBounds && s.checked && !s.loading && !s._fgbBounds.contains(map.getBounds())) {
+        /* 読み込み中は再投入しない。旧データは捨てず、新範囲が読めるまで注記等を表示し続ける */
+        loadLayer(s);
       }
     });
     states.forEach(function (s) { if (s.data) drawMarkers(s); });
