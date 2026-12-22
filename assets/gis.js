@@ -368,7 +368,8 @@ function init(cfg) {
       var sym = symbolFor(def, f.properties, map.getZoom());
       if (!sym || !f.geometry) return;
       symbolsOf(sym).forEach(function (s) {
-        if (s.kind === 'marker' && f.geometry.type === 'Point') {
+        /* 注記カテゴリ等、QGISで透明（opacity≒0）の記号は描かない（文字だけ表示） */
+        if (s.kind === 'marker' && f.geometry.type === 'Point' && !(s.opacity != null && s.opacity < 0.01)) {
           var ll = [f.geometry.coordinates[1], f.geometry.coordinates[0]];
           if (!bounds.contains(ll)) return;
           var m = L.marker(ll, { pane: 'pane' + def.pane, icon: markerIcon(s, f.properties, zoom), keyboard: false });
@@ -420,7 +421,7 @@ function init(cfg) {
           var p1 = map.containerPointToLatLng([x - Math.cos(rad) * half, y - Math.sin(rad) * half]);
           var p2 = map.containerPointToLatLng([x + Math.cos(rad) * half, y + Math.sin(rad) * half]);
           state._markerGroup.addLayer(L.polyline([p1, p2], { pane: 'pane' + def.pane, renderer: renderer, color: resolveColor((s.marker || {}).color, f.properties) || '#888', weight: (s.marker || {}).weightPx || 1 }));
-        } else if (s.marker) {
+        } else if (s.marker && !(s.marker.opacity != null && s.marker.opacity < 0.01)) {
           var mk = Object.assign({}, s.marker);
           var icon = markerIcon(mk, f.properties, zoom);
           /* 線方向に回転 */
@@ -447,15 +448,30 @@ function init(cfg) {
   function markerIcon(sym, props, zoom) {
     var ppm = pxPerMeter(zoom);
     var size = sym.sizeM != null ? clamp(sym.sizeM * ppm, 10, 90) : (sym.sizePx || 14);
-    var html = markerSvg(sym, props, size);
+    /* SVGマーカーはviewBoxの縦横比を保つ（QGIS sizeは幅、高さは比率換算） */
+    var height = size;
+    if (sym.shape === 'svg' && sym.svg) {
+      var vb = /viewBox="([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+)"/.exec(sym.svg);
+      if (vb && Number(vb[3]) > 0) height = size * Number(vb[4]) / Number(vb[3]);
+    }
+    var html = markerSvg(sym, props, size, height);
     var inner = '';
     if (sym.innerText) {
       var t = evalText(sym.innerText, props);
       if (t) inner = '<span class="mh-letter" style="font-size:' + Math.max(8, size * 0.55) + 'px;color:' + esc(resolveColor(sym.innerColor || sym.color, props) || '#000') + '">' + esc(t) + '</span>';
     }
+    /* 回転式「-90- 回転角度」等: rotationOffset + rotationSign×値（QGIS角度は時計回り、CSS rotateも時計回り） */
     var rot = 0;
-    if (sym.rotationField && props && props[sym.rotationField] != null) rot = (sym.rotationSign == null ? -1 : sym.rotationSign) * Number(props[sym.rotationField]);
-    return L.divIcon({ className: 'sym-icon', html: '<div class="sym-wrap" style="width:' + size + 'px;height:' + size + 'px;transform:rotate(' + rot + 'deg)">' + html + inner + '</div>', iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+    if (sym.rotationField && props && props[sym.rotationField] != null) rot = (sym.rotationOffset || 0) + (sym.rotationSign == null ? -1 : sym.rotationSign) * Number(props[sym.rotationField]);
+    /* アンカー: QGIS horizontal 0左/1中央/2右、vertical 0上/1中央/2下。回転中心もアンカー位置 */
+    var ah = 1, av = 1;
+    if (Array.isArray(sym.anchor)) { ah = sym.anchor[0]; av = sym.anchor[1]; }
+    else if (sym.anchor && typeof sym.anchor === 'object') { ah = sym.anchor.h; av = sym.anchor.v; }
+    else if (sym.anchorX != null || sym.anchorY != null) { ah = sym.anchorX; av = sym.anchorY; }
+    if (ah == null) ah = 1;
+    if (av == null) av = 1;
+    var ax = size * ah / 2, ay = height * av / 2;
+    return L.divIcon({ className: 'sym-icon', html: '<div class="sym-wrap" style="width:' + size + 'px;height:' + height + 'px;transform:rotate(' + rot + 'deg);transform-origin:' + ax + 'px ' + ay + 'px' + (sym.opacity != null && sym.opacity < 1 ? ';opacity:' + sym.opacity : '') + '">' + html + inner + '</div>', iconSize: [size, height], iconAnchor: [ax, ay] });
   }
   function evalText(expr, props) {
     if (!expr) return '';
@@ -463,7 +479,7 @@ function init(cfg) {
     return '';
   }
 
-  function markerSvg(sym, props, size) {
+  function markerSvg(sym, props, size, height) {
     var fill = resolveColor(sym.fillColor, props) || 'none';
     var stroke = resolveColor(sym.color, props) || 'none';
     var w = sym.weightPx || 1.5;
@@ -481,7 +497,7 @@ function init(cfg) {
     else if (shape === 'x') inner = '<path d="M' + (c - r) + ' ' + (c - r) + 'L' + (c + r) + ' ' + (c + r) + 'M' + (c + r) + ' ' + (c - r) + 'L' + (c - r) + ' ' + (c + r) + '" stroke="' + stroke + '" stroke-width="' + w + '" fill="none"/>';
     else if (shape === 'line') inner = '<path d="M' + (c - r) + ' ' + c + 'H' + (c + r) + '" stroke="' + stroke + '" stroke-width="' + Math.max(w, size * 0.18) + '"/>';
     else if (shape === 'star') inner = '<polygon points="' + starPoints(c, r) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + w + '"/>';
-    else if (shape === 'svg' && sym.svg) return sym.svg.replace('<svg', '<svg width="' + size + '" height="' + size + '"');
+    else if (shape === 'svg' && sym.svg) { var vb2 = /viewBox="([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+)"/.exec(sym.svg); var hh = height || (vb2 && Number(vb2[3]) > 0 ? size * Number(vb2[4]) / Number(vb2[3]) : size); return sym.svg.replace('<svg', '<svg width="' + size + '" height="' + hh + '"'); }
     else if (shape === 'font') inner = '<text x="' + c + '" y="' + (c + size * 0.35) + '" text-anchor="middle" font-size="' + (size * 0.9) + '" fill="' + fill + '">' + esc(sym.innerText || '') + '</text>';
     else if (sym.svgDataUri) return '<img src="' + sym.svgDataUri + '" width="' + size + '" height="' + size + '" alt="">';
     else if (shape === 'semi_circle') inner = '<path d="M' + (c - r) + ' ' + c + ' A' + r + ' ' + r + ' 0 0 1 ' + (c + r) + ' ' + c + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + w + '"/>';
@@ -696,7 +712,7 @@ function init(cfg) {
     if (!sym) return '';
     var syms = symbolsOf(sym);
     return syms.map(function (s) {
-      if (s.kind === 'marker') return '<span class="legend-sym">' + markerSvg(s, {}, 22) + '</span>';
+      if (s.kind === 'marker') return (s.opacity != null && s.opacity < 0.01) ? '<span class="legend-sym"></span>' : '<span class="legend-sym">' + markerSvg(s, {}, 22) + '</span>';
       if (s.kind === 'fill') {
         var fill = resolveColor(s.fillColor, {}) || 'transparent';
         var stroke = resolveColor(s.color, {}) || fill;
