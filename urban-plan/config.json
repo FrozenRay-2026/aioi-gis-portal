@@ -1,0 +1,1462 @@
+{
+ "slug": "urban-plan",
+ "title": "【非公式】あいおい都市計画図マップ",
+ "datasetTitle": "相生市都市計画図",
+ "description": "相生市内の都市計画情報（都市計画施設、用途地域、区画整理等）をまとめたデータセットです。QGIS（3.44）用のプロジェクトファイルも同梱しています。",
+ "license": "公共データ利用規約第1.0版（PDL1.0）",
+ "sourceUrl": "https://city.himeji.gkan.jp/gkan/dataset/aioiurbanplan",
+ "notes": [
+  "都市計画図を、縮尺2500分の1よりも大きな縮尺で使用の場合は、参考図としてください。",
+  "レイヤパネルのフィルタアイコンをクリックして「プライベートレイヤを表示する」をチェックすると非表示設定の下層レイヤが表示されます。（QGISプロジェクトのCopyrightLabel原文。Web版ではプライベート設定の6レイヤも通常表示する）",
+  "データは複製・保存せず、公開先GeoJSONを直接参照する。"
+ ],
+ "initialView": {
+  "lat": 34.817,
+  "lon": 134.475,
+  "zoom": 15
+ },
+ "tree": [
+  {
+   "layer": "urban-park"
+  },
+  {
+   "group": "都市計画道路",
+   "expanded": true,
+   "children": [
+    {
+     "layer": "planroad-name"
+    },
+    {
+     "layer": "planroad-line"
+    },
+    {
+     "layer": "planroad-area"
+    }
+   ]
+  },
+  {
+   "layer": "urban-fac"
+  },
+  {
+   "group": "用途地域",
+   "expanded": true,
+   "children": [
+    {
+     "layer": "bcrfar-text"
+    },
+    {
+     "layer": "bcrfar-symbol"
+    },
+    {
+     "layer": "zoning-bnd"
+    },
+    {
+     "layer": "zoning"
+    }
+   ]
+  },
+  {
+   "layer": "special-design"
+  },
+  {
+   "layer": "port-district"
+  },
+  {
+   "layer": "district-plan"
+  },
+  {
+   "layer": "land-readjustment"
+  }
+ ],
+ "layers": [
+  {
+   "id": "urban-park",
+   "name": "都市公園",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/c0dbf855-09de-4ad5-8d7d-39d66d80ee4f/download/urban_park.geojson",
+   "checked": true,
+   "minZoom": 12.2,
+   "pane": 620,
+   "opacity": 1,
+   "geometry": "Polygon",
+   "private": false,
+   "blendMode": "multiply",
+   "rawMinScale": 100000,
+   "renderer": {
+    "type": "categorized",
+    "field": "種別",
+    "categories": [
+     {
+      "value": "街区公園",
+      "label": "街区公園",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#bae29c",
+        "fillOpacity": 0.502,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "round",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "line",
+        "color": "#009c00",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null
+       }
+      ]
+     },
+     {
+      "value": "街区公園（都計）",
+      "label": "街区公園（都計）",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#bae29c",
+        "fillOpacity": 0.502,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "round",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 1.0,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.76,
+        "raw": "pattern line 0.2mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 1.0,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.76,
+        "raw": "pattern line 0.2mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#009c00",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null
+       }
+      ]
+     },
+     {
+      "value": "近隣公園（都計）",
+      "label": "近隣公園（都計）",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#1ae21a",
+        "fillOpacity": 0.502,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "bevel",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 1.0,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.76,
+        "raw": "pattern line 0.2mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 1.0,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.76,
+        "raw": "pattern line 0.2mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#009c00",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null
+       }
+      ]
+     },
+     {
+      "value": "地区公園",
+      "label": "地区公園",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#1ae21a",
+        "fillOpacity": 0.502,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "bevel",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "line",
+        "color": "#009c00",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null
+       }
+      ]
+     },
+     {
+      "value": "地区公園（都計）",
+      "label": "地区公園（都計）",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#4cb04c",
+        "fillOpacity": 0.502,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "bevel",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 1.0,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.76,
+        "raw": "pattern line 0.2mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 1.0,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.76,
+        "raw": "pattern line 0.2mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#009c00",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null
+       }
+      ]
+     },
+     {
+      "value": "墓園（都計）",
+      "label": "墓園（都計）",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#ecffe2",
+        "fillOpacity": 0.502,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "bevel",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 1.0,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.76,
+        "raw": "pattern line 0.2mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 1.0,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.76,
+        "raw": "pattern line 0.2mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#009c00",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null
+       }
+      ]
+     }
+    ],
+    "defaultSymbol": null
+   },
+   "label": {
+    "field": null,
+    "expression": " \"区分番号\"  ||  '\\n'  ||  \"名称\" ",
+    "sizeM": 14.0,
+    "color": "#009c00",
+    "bold": true,
+    "quadOffset": 5,
+    "placement": "centroid",
+    "overlap": "AllowOverlapAtNoCost",
+    "minZoom": 15.2,
+    "maxZoom": 18.5,
+    "rawScale": "label scale 1250..12500"
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 86492,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/dcb2b1c7-95ee-4dc1-b734-9c40037d7d70/download/urban_park.fgb"
+  },
+  {
+   "id": "planroad-name",
+   "name": "都市計画道路名",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/5a36a7e4-5e50-44ca-b3c0-d12c29a75f5a/download/planroad_name.geojson",
+   "checked": true,
+   "minZoom": 15.2,
+   "pane": 610,
+   "opacity": 1,
+   "geometry": "Line",
+   "private": true,
+   "blendMode": "normal",
+   "rawMinScale": 12500,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#000000",
+     "opacity": 1.0,
+     "cap": "round",
+     "join": "round",
+     "weightM": 1.2,
+     "dash": null
+    }
+   },
+   "label": null,
+   "isAnnotation": true,
+   "isLeader": false,
+   "sizeBytes": 1476606,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/dd5f2cb1-21e5-4ed8-be5a-b7b4ad3f5042/download/planroad_name.fgb"
+  },
+  {
+   "id": "planroad-line",
+   "name": "都市計画道路（外郭線）",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/d737ea53-8bc7-40e2-9aec-e0fb1a596cdb/download/planroad_line.geojson",
+   "checked": true,
+   "minZoom": 12.2,
+   "pane": 600,
+   "opacity": 1,
+   "geometry": "Line",
+   "private": true,
+   "blendMode": "multiply",
+   "rawMinScale": 100000,
+   "renderer": {
+    "type": "rule",
+    "rules": [
+     {
+      "label": "縮尺〜1/2500（大縮尺）",
+      "filter": "",
+      "scaleMinDenom": 1.0,
+      "scaleMaxDenom": 2500.0,
+      "minZoom": 17.5,
+      "maxZoom": null,
+      "when": {
+       "else": true
+      },
+      "symbol": {
+       "kind": "line",
+       "color": "#ffa600",
+       "opacity": 1.0,
+       "cap": "round",
+       "join": "round",
+       "weightM": 1.2,
+       "dash": null
+      }
+     },
+     {
+      "label": "縮尺1/2500〜1/100000",
+      "filter": "",
+      "scaleMinDenom": 2500.0,
+      "scaleMaxDenom": 100000.0,
+      "minZoom": 12.2,
+      "maxZoom": 17.5,
+      "when": {
+       "else": true
+      },
+      "symbol": {
+       "kind": "line",
+       "color": "#ffa600",
+       "opacity": 1.0,
+       "cap": "round",
+       "join": "round",
+       "weightPx": 1.81,
+       "raw": "0.48mm",
+       "dash": null
+      }
+     }
+    ]
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 182230,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/c834ca6c-ca44-4262-9a34-f1c6583ac72f/download/planroad_line.fgb"
+  },
+  {
+   "id": "planroad-area",
+   "name": "都市計画道路（区域）",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/dba23183-cc11-48e3-a482-28fe7808c2f8/download/planroad_area.geojson",
+   "checked": true,
+   "minZoom": 0,
+   "pane": 590,
+   "opacity": 1,
+   "geometry": "Polygon",
+   "private": true,
+   "blendMode": "normal",
+   "rawMinScale": null,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "fill",
+     "fillColor": "#e57936",
+     "fillOpacity": 0.024,
+     "color": "#232323",
+     "opacity": 0.0,
+     "join": "bevel",
+     "weightPx": 0,
+     "raw": "outline 0.26mm"
+    }
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 179736,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/fe717a5a-f3f5-402c-8be7-b783f1df5439/download/planroad_area.fgb"
+  },
+  {
+   "id": "urban-fac",
+   "name": "都市計画施設",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/72bb6128-939f-4c73-9d94-7f28b30109e4/download/urban_fac.geojson",
+   "checked": true,
+   "minZoom": 12.2,
+   "pane": 580,
+   "opacity": 1,
+   "geometry": "Polygon",
+   "private": false,
+   "blendMode": "normal",
+   "rawMinScale": 100000,
+   "renderer": {
+    "type": "categorized",
+    "field": "種別",
+    "categories": [
+     {
+      "value": "ごみ焼却場",
+      "label": "ごみ焼却場",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#eb78cc",
+        "patternOpacity": 1.0,
+        "color": "#eb78cc",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#eb78cc",
+        "patternOpacity": 1.0,
+        "color": "#eb78cc",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#eb78cc",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null,
+        "offsetM": 0.6
+       }
+      ]
+     },
+     {
+      "value": "汚物処理場",
+      "label": "汚物処理場",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#46bdac",
+        "patternOpacity": 1.0,
+        "color": "#46bdac",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#46bdac",
+        "patternOpacity": 1.0,
+        "color": "#46bdac",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#46bdac",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null,
+        "offsetM": 0.6
+       }
+      ]
+     },
+     {
+      "value": "下水道",
+      "label": "下水道",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#b38653",
+        "patternOpacity": 1.0,
+        "color": "#b38653",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#b38653",
+        "patternOpacity": 1.0,
+        "color": "#b38653",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#b38653",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null,
+        "offsetM": 0.6
+       }
+      ]
+     },
+     {
+      "value": "火葬場",
+      "label": "火葬場",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#ff0000",
+        "patternOpacity": 1.0,
+        "color": "#ff0000",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#ff0000",
+        "patternOpacity": 1.0,
+        "color": "#ff0000",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#ff0000",
+        "opacity": 1.0,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null,
+        "offsetM": 0.6
+       }
+      ]
+     }
+    ],
+    "defaultSymbol": null
+   },
+   "label": {
+    "field": "名称",
+    "expression": null,
+    "sizeM": 14.0,
+    "color": "#000000",
+    "bold": true,
+    "quadOffset": 4,
+    "placement": "centroid",
+    "overlap": "AllowOverlapIfRequired",
+    "minZoom": 15.9,
+    "maxZoom": 18.5,
+    "rawScale": "label scale 1250..7500"
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 8977,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/ca5a0e92-e7e1-436c-aaa4-c0cba5a31b14/download/urban_fac.fgb"
+  },
+  {
+   "id": "bcrfar-text",
+   "name": "建ぺい率・容積率_数値",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/d6cd50a6-44ee-4099-9e7b-0c81ae2f22ed/download/bcrfar_text.geojson",
+   "checked": true,
+   "minZoom": 15.2,
+   "pane": 570,
+   "opacity": 1,
+   "geometry": "Line",
+   "private": true,
+   "blendMode": "normal",
+   "rawMinScale": 12500,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#000000",
+     "opacity": 1.0,
+     "cap": "round",
+     "join": "round",
+     "weightM": 0.7,
+     "dash": null
+    }
+   },
+   "label": null,
+   "isAnnotation": true,
+   "isLeader": false,
+   "sizeBytes": 1495255,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/835b3348-b736-4bb7-a812-8b769698087c/download/bcrfar_text.fgb"
+  },
+  {
+   "id": "bcrfar-symbol",
+   "name": "建ぺい率・容積率_記号",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/4d2fa78a-6a04-45f4-b74e-acaa9890e04a/download/bcrfar_symbol.geojson",
+   "checked": true,
+   "minZoom": 15.2,
+   "pane": 560,
+   "opacity": 1,
+   "geometry": "Line",
+   "private": true,
+   "blendMode": "normal",
+   "rawMinScale": 12500,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#000000",
+     "opacity": 1.0,
+     "cap": "round",
+     "join": "round",
+     "weightM": 1.2,
+     "dash": null
+    }
+   },
+   "label": null,
+   "isAnnotation": true,
+   "isLeader": false,
+   "sizeBytes": 6107906,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/08c0134c-257e-483e-910e-684ec75afb95/download/bcrfar_symbol.fgb"
+  },
+  {
+   "id": "zoning-bnd",
+   "name": "用途地域界線",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/a5034d5b-1a6b-41cc-889d-eefc79c01015/download/zoning_bnd.geojson",
+   "checked": true,
+   "minZoom": 12.2,
+   "pane": 550,
+   "opacity": 1,
+   "geometry": "Line",
+   "private": true,
+   "blendMode": "normal",
+   "rawMinScale": 100000,
+   "renderer": {
+    "type": "categorized",
+    "field": "区分",
+    "categories": [
+     {
+      "value": "容積率界",
+      "label": "容積率界",
+      "symbol": {
+       "kind": "line",
+       "color": "#ff0000",
+       "opacity": 1.0,
+       "cap": "round",
+       "join": "round",
+       "weightM": 1.75,
+       "dash": [
+        5.0,
+        5.0
+       ],
+       "dashUnit": "m"
+      }
+     },
+     {
+      "value": "用途地域界",
+      "label": "用途地域界",
+      "symbol": {
+       "kind": "line",
+       "color": "#ff0000",
+       "opacity": 1.0,
+       "cap": "round",
+       "join": "round",
+       "weightM": 1.75,
+       "dash": null
+      }
+     }
+    ],
+    "defaultSymbol": null
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 293548,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/75f702ea-e20c-4ac3-956d-a30fe8329029/download/zoning_bnd.fgb"
+  },
+  {
+   "id": "zoning",
+   "name": "用途地域",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/940d11b2-a2c0-400c-aab0-eda94a68d774/download/zoning.geojson",
+   "checked": true,
+   "minZoom": 0,
+   "pane": 540,
+   "opacity": 1,
+   "geometry": "Polygon",
+   "private": false,
+   "blendMode": "multiply",
+   "rawMinScale": null,
+   "renderer": {
+    "type": "categorized",
+    "field": "用途区分",
+    "categories": [
+     {
+      "value": "第一種低層住居専用地域",
+      "label": "第一種低層住居専用地域",
+      "symbol": {
+       "kind": "fill",
+       "fillColor": "#9ce2ce",
+       "fillOpacity": 1.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "join": "bevel",
+       "weightPx": 0,
+       "raw": "outline 0.26mm"
+      }
+     },
+     {
+      "value": "第一種中高層住居専用地域",
+      "label": "第一種中高層住居専用地域",
+      "symbol": {
+       "kind": "fill",
+       "fillColor": "#b0e2b0",
+       "fillOpacity": 1.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "join": "bevel",
+       "weightPx": 0,
+       "raw": "outline 0.26mm"
+      }
+     },
+     {
+      "value": "第一種住居地域",
+      "label": "第一種住居地域",
+      "symbol": {
+       "kind": "fill",
+       "fillColor": "#ffffce",
+       "fillOpacity": 1.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "join": "bevel",
+       "weightPx": 0,
+       "raw": "outline 0.26mm"
+      }
+     },
+     {
+      "value": "準住居地域",
+      "label": "準住居地域",
+      "symbol": {
+       "kind": "fill",
+       "fillColor": "#ffe2b0",
+       "fillOpacity": 1.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "join": "bevel",
+       "weightPx": 0,
+       "raw": "outline 0.26mm"
+      }
+     },
+     {
+      "value": "近隣商業地域",
+      "label": "近隣商業地域",
+      "symbol": {
+       "kind": "fill",
+       "fillColor": "#ffceec",
+       "fillOpacity": 1.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "join": "bevel",
+       "weightPx": 0,
+       "raw": "outline 0.26mm"
+      }
+     },
+     {
+      "value": "商業地域",
+      "label": "商業地域",
+      "symbol": {
+       "kind": "fill",
+       "fillColor": "#ffb0ce",
+       "fillOpacity": 1.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "join": "bevel",
+       "weightPx": 0,
+       "raw": "outline 0.26mm"
+      }
+     },
+     {
+      "value": "準工業地域",
+      "label": "準工業地域",
+      "symbol": {
+       "kind": "fill",
+       "fillColor": "#e2ceff",
+       "fillOpacity": 1.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "join": "bevel",
+       "weightPx": 0,
+       "raw": "outline 0.26mm"
+      }
+     },
+     {
+      "value": "工業地域",
+      "label": "工業地域",
+      "symbol": {
+       "kind": "fill",
+       "fillColor": "#e2ffff",
+       "fillOpacity": 1.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "join": "bevel",
+       "weightPx": 0,
+       "raw": "outline 0.26mm"
+      }
+     },
+     {
+      "value": "工業専用地域",
+      "label": "工業専用地域",
+      "symbol": {
+       "kind": "fill",
+       "fillColor": "#b0e2ff",
+       "fillOpacity": 1.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "join": "bevel",
+       "weightPx": 0,
+       "raw": "outline 0.26mm"
+      }
+     }
+    ],
+    "defaultSymbol": null
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 328924,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/577e7c10-5f9a-498f-8c6a-893534451cca/download/zoning.fgb"
+  },
+  {
+   "id": "special-design",
+   "name": "特別指定区域",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/46cb1b32-9df1-42a8-8c39-28e1b40a08e3/download/specialdesign.geojson",
+   "checked": true,
+   "minZoom": 12.2,
+   "pane": 530,
+   "opacity": 1,
+   "geometry": "Polygon",
+   "private": false,
+   "blendMode": "multiply",
+   "rawMinScale": 100000,
+   "renderer": {
+    "type": "categorized",
+    "field": "区分",
+    "categories": [
+     {
+      "value": "新規居住者の住宅区域",
+      "label": "新規居住者の住宅区域",
+      "symbol": {
+       "kind": "line",
+       "color": "#ff0000",
+       "opacity": 0.5,
+       "cap": "square",
+       "join": "round",
+       "weightM": 3.5,
+       "dash": null,
+       "offsetM": 1.75
+      }
+     },
+     {
+      "value": "地縁者の住宅区域",
+      "label": "地縁者の住宅区域",
+      "symbol": {
+       "kind": "line",
+       "color": "#0000ff",
+       "opacity": 0.5,
+       "cap": "square",
+       "join": "round",
+       "weightM": 3.5,
+       "dash": null,
+       "offsetM": 1.75
+      }
+     }
+    ],
+    "defaultSymbol": null
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 170459,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/c8e2a363-5f8d-4836-b868-3b203219ff1c/download/specialdesign.fgb"
+  },
+  {
+   "id": "port-district",
+   "name": "臨港地区",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/f7885f58-2975-431c-996b-9f526efd905f/download/portdistrict.geojson",
+   "checked": true,
+   "minZoom": 12.2,
+   "pane": 520,
+   "opacity": 1,
+   "geometry": "Polygon",
+   "private": false,
+   "blendMode": "multiply",
+   "rawMinScale": 100000,
+   "renderer": {
+    "type": "categorized",
+    "field": "種別",
+    "categories": [
+     {
+      "value": "マリーナ区",
+      "label": "マリーナ区",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#ce0000",
+        "fillOpacity": 0.102,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "bevel",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#ce0000",
+        "patternOpacity": 0.102,
+        "color": "#ce0000",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#ce0000",
+        "patternOpacity": 0.102,
+        "color": "#ce0000",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#ce0000",
+        "opacity": 0.102,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null,
+        "offsetM": 0.6
+       }
+      ]
+     },
+     {
+      "value": "漁港区",
+      "label": "漁港区",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#0000ff",
+        "fillOpacity": 0.102,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "bevel",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#0000ff",
+        "patternOpacity": 0.102,
+        "color": "#0000ff",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#0000ff",
+        "patternOpacity": 0.102,
+        "color": "#0000ff",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#0000ff",
+        "opacity": 0.102,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null,
+        "offsetM": 0.6
+       }
+      ]
+     },
+     {
+      "value": "修景厚生港区",
+      "label": "修景厚生港区",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#009c00",
+        "fillOpacity": 0.102,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "bevel",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 0.102,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#009c00",
+        "patternOpacity": 0.102,
+        "color": "#009c00",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#009c00",
+        "opacity": 0.102,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null,
+        "offsetM": 0.6
+       }
+      ]
+     },
+     {
+      "value": "商港区",
+      "label": "商港区",
+      "symbols": [
+       {
+        "kind": "fill",
+        "fillColor": "#ce00ce",
+        "fillOpacity": 0.102,
+        "color": "#232323",
+        "opacity": 0.0,
+        "join": "bevel",
+        "weightPx": 0,
+        "raw": "outline 0.26mm"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 135.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#ce00ce",
+        "patternOpacity": 0.102,
+        "color": "#ce00ce",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 135"
+       },
+       {
+        "kind": "fill",
+        "fillColor": null,
+        "fillOpacity": 0,
+        "pattern": "hatch",
+        "patternAngle": 45.0,
+        "patternDistanceM": 5.0,
+        "patternColor": "#ce00ce",
+        "patternOpacity": 0.102,
+        "color": "#ce00ce",
+        "opacity": 0,
+        "weightPx": 0,
+        "patternWeightPx": 0.38,
+        "raw": "pattern line 0.1mm, distance 5m, angle 45"
+       },
+       {
+        "kind": "line",
+        "color": "#ce00ce",
+        "opacity": 0.102,
+        "cap": "square",
+        "join": "round",
+        "weightM": 1.2,
+        "dash": null,
+        "offsetM": 0.6
+       }
+      ]
+     }
+    ],
+    "defaultSymbol": null
+   },
+   "label": {
+    "field": "種別",
+    "expression": null,
+    "sizeM": 12.0,
+    "color": "#0000ff",
+    "bold": true,
+    "quadOffset": 4,
+    "placement": "centroid",
+    "overlap": "AllowOverlapAtNoCost",
+    "minZoom": 15.9,
+    "rawScale": "label scale 0..7500"
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 9155,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/806d28e7-80ea-4b2f-9e2d-0a804626cc63/download/portdistrict.fgb"
+  },
+  {
+   "id": "district-plan",
+   "name": "地区計画区域",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/998e9c62-7fc6-42cb-8fae-d839f4cbc3f5/download/districtplan.geojson",
+   "checked": true,
+   "minZoom": 0,
+   "pane": 510,
+   "opacity": 1,
+   "geometry": "Polygon",
+   "private": false,
+   "blendMode": "normal",
+   "rawMinScale": null,
+   "renderer": {
+    "type": "single",
+    "symbols": [
+     {
+      "kind": "fill",
+      "fillColor": null,
+      "fillOpacity": 0,
+      "pattern": "hatch",
+      "patternAngle": 45.0,
+      "patternDistanceM": 5.0,
+      "patternColor": "#ff0000",
+      "patternOpacity": 0.302,
+      "color": "#ff0000",
+      "opacity": 0,
+      "weightPx": 0,
+      "patternWeightPx": 0.98,
+      "raw": "pattern line 0.26mm, distance 5m, angle 45"
+     },
+     {
+      "kind": "fill",
+      "fillColor": null,
+      "fillOpacity": 0,
+      "pattern": "hatch",
+      "patternAngle": 135.0,
+      "patternDistanceM": 5.0,
+      "patternColor": "#ff0000",
+      "patternOpacity": 0.302,
+      "color": "#ff0000",
+      "opacity": 0,
+      "weightPx": 0,
+      "patternWeightPx": 0.98,
+      "raw": "pattern line 0.26mm, distance 5m, angle 135"
+     },
+     {
+      "kind": "line",
+      "color": "#ff0000",
+      "opacity": 1.0,
+      "cap": "round",
+      "join": "round",
+      "weightM": 1.2,
+      "dash": null
+     }
+    ]
+   },
+   "label": {
+    "field": "名称",
+    "expression": null,
+    "sizeM": 14.0,
+    "color": "#9c3838",
+    "bold": true,
+    "quadOffset": 4,
+    "placement": "centroid",
+    "overlap": "PreventOverlap",
+    "minZoom": 15.2,
+    "maxZoom": 18.5,
+    "rawScale": "label scale 1250..12500"
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 20103,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/4ee77da2-6b24-4b0f-aea2-105fa05627a1/download/districtplan.fgb"
+  },
+  {
+   "id": "land-readjustment",
+   "name": "土地区画整理区域",
+   "url": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/128bbe5d-0d9f-4179-b6e5-49ba76afd8c8/download/landreadjustment.geojson",
+   "checked": true,
+   "minZoom": 12.2,
+   "pane": 500,
+   "opacity": 1,
+   "geometry": "Polygon",
+   "private": false,
+   "blendMode": "multiply",
+   "rawMinScale": 100000,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#a6a600",
+     "opacity": 1.0,
+     "cap": "round",
+     "join": "round",
+     "weightM": 3.5,
+     "dash": null,
+     "offsetM": 1.75
+    }
+   },
+   "label": {
+    "field": "名称",
+    "expression": null,
+    "sizeM": 14.0,
+    "color": "#9a9a00",
+    "bold": true,
+    "quadOffset": 4,
+    "placement": "centroid",
+    "overlap": "PreventOverlap",
+    "minZoom": 15.2,
+    "maxZoom": 18.5,
+    "rawScale": "label scale 1250..12500"
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 73340,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/c3209a59-4405-4ee5-9e64-4b32d0c33e66/download/landreadjustment.fgb"
+  }
+ ],
+ "basemaps": [
+  {
+   "id": "gsi-pale",
+   "name": "地理院淡色地図",
+   "url": "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
+   "attribution": "国土地理院",
+   "maxNativeZoom": 18,
+   "minZoom": 5,
+   "checked": true
+  },
+  {
+   "id": "osm",
+   "name": "OpenStreetMap",
+   "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+   "attribution": "© OpenStreetMap contributors",
+   "maxNativeZoom": 19,
+   "minZoom": 0,
+   "checked": false
+  },
+  {
+   "id": "gsi-photo",
+   "name": "地理院全国最新写真",
+   "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+   "attribution": "国土地理院",
+   "maxNativeZoom": 18,
+   "minZoom": 2,
+   "checked": false
+  },
+  {
+   "id": "hyogo-cs",
+   "name": "兵庫県50㎝メッシュCS立体図",
+   "url": "https://rinya-hyogo.geospatial.jp/2023/rinya/tile/csmap/{z}/{x}/{y}.png",
+   "attribution": "兵庫県",
+   "maxNativeZoom": 18,
+   "minZoom": 8,
+   "checked": false
+  }
+ ],
+ "qgzUrl": "https://www.geospatial.jp/ckan/dataset/bcc0da1f-0e72-4b4a-8c55-493837750280/resource/38f392e5-87b2-439b-a6e6-aab1e536e488/download/urban-planning-map.qgz",
+ "qgzName": "urban planning map.qgz"
+}
