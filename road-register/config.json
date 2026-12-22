@@ -1,0 +1,1894 @@
+{
+ "slug": "road-register",
+ "title": "【非公式】あいおい道路台帳図マップ",
+ "datasetTitle": "相生市道路台帳図",
+ "description": "相生市内の国道・県道・市道路線と、市道の詳細情報（中心線、幅員、区間、歩道部、道路部、道路敷）をまとめたデータセットです。QGIS（3.44）用のプロジェクトファイルも同梱しています。",
+ "license": "公共データ利用規約第1.0版（PDL1.0）",
+ "sourceUrl": "https://city.himeji.gkan.jp/gkan/dataset/aioiroad-register",
+ "notes": [
+  "道路台帳図を、縮尺1000分の1よりも大きな縮尺で使用する場合は、参考図としてください。",
+  "レイヤパネルのフィルタアイコンをクリックして「プライベートレイヤを表示する」をチェックすると下層レイヤが表示されます。（QGISプロジェクトのCopyrightLabel原文。Web版では全レイヤを通常表示する）",
+  "データは複製・保存せず、公開先GeoJSONを直接参照する。"
+ ],
+ "initialView": {
+  "lat": 34.8173,
+  "lon": 134.474,
+  "zoom": 17
+ },
+ "tree": [
+  {
+   "group": "道路台帳",
+   "expanded": false,
+   "children": [
+    {
+     "group": "路線網図",
+     "expanded": false,
+     "children": [
+      {
+       "group": "国県道",
+       "expanded": false,
+       "children": [
+        {
+         "layer": "expressway"
+        },
+        {
+         "layer": "national-road"
+        },
+        {
+         "layer": "major-pref-road"
+        },
+        {
+         "layer": "pref-road"
+        },
+        {
+         "layer": "pref-road-unopened"
+        }
+       ]
+      },
+      {
+       "group": "市道",
+       "expanded": false,
+       "children": [
+        {
+         "layer": "municipal-road"
+        },
+        {
+         "layer": "municipal-road-unopened"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "group": "道路現況図",
+     "expanded": false,
+     "children": [
+      {
+       "group": "区間",
+       "expanded": false,
+       "children": [
+        {
+         "layer": "road-section-no"
+        },
+        {
+         "layer": "road-section-leader"
+        },
+        {
+         "layer": "road-section-area"
+        }
+       ]
+      },
+      {
+       "group": "道路注記",
+       "expanded": false,
+       "children": [
+        {
+         "layer": "road-anno"
+        },
+        {
+         "layer": "road-anno-leader"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "group": "構造化データ",
+     "expanded": false,
+     "children": [
+      {
+       "layer": "road-centerline"
+      },
+      {
+       "layer": "road-sidewalk"
+      },
+      {
+       "layer": "roadway"
+      },
+      {
+       "layer": "road-row"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "expressway",
+   "name": "高速国道",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/35cd86c8-3d74-4633-a16c-0fb18f3c367d/download/expressway.geojson",
+   "checked": true,
+   "minZoom": 9,
+   "pane": 750,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#e892a2",
+     "opacity": 1.0,
+     "cap": "square",
+     "join": "bevel",
+     "weightPx": 4.01,
+     "raw": "1.06MM"
+    }
+   },
+   "label": {
+    "field": "SAFIELD000",
+    "expression": null,
+    "sizePx": 15.1,
+    "raw": "4MM",
+    "color": "#e892a2",
+    "rotationField": null,
+    "quadOffset": 4,
+    "placement": 3,
+    "overlap": "PreventOverlap",
+    "minZoom": 13,
+    "rawScaleMaxDenom": 100000.0
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 6585,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/6073a2f0-97ae-439a-8fcc-4841ab4e612d/download/expressway.fgb"
+  },
+  {
+   "id": "national-road",
+   "name": "一般国道",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/992e842b-ec62-4e27-bb74-e13264aedc1d/download/nationalroad.geojson",
+   "checked": true,
+   "minZoom": 9,
+   "pane": 740,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#f9b29c",
+     "opacity": 1.0,
+     "cap": "square",
+     "join": "bevel",
+     "weightPx": 3.25,
+     "raw": "0.86MM"
+    }
+   },
+   "label": {
+    "field": "SAFIELD000",
+    "expression": null,
+    "sizePx": 15.1,
+    "raw": "4MM",
+    "color": "#f9b29c",
+    "rotationField": null,
+    "quadOffset": 4,
+    "placement": 3,
+    "overlap": "PreventOverlap",
+    "minZoom": 13,
+    "rawScaleMaxDenom": 100000.0
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 20282,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/79aabbd0-5332-4636-973c-b0fc4c3e3f54/download/nationalroad.fgb"
+  },
+  {
+   "id": "major-pref-road",
+   "name": "主要地方道（県道）",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/c29258e7-80a1-4cbe-a8a6-bf875980f41f/download/majorprefroad.geojson",
+   "checked": true,
+   "minZoom": 9,
+   "pane": 730,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#f8d29d",
+     "opacity": 1.0,
+     "cap": "square",
+     "join": "bevel",
+     "weightPx": 3.25,
+     "raw": "0.86MM"
+    }
+   },
+   "label": {
+    "field": "SAFIELD000",
+    "expression": null,
+    "sizePx": 15.1,
+    "raw": "4MM",
+    "color": "#f8d29d",
+    "rotationField": null,
+    "quadOffset": 4,
+    "placement": 3,
+    "overlap": "PreventOverlap",
+    "minZoom": 14,
+    "rawScaleMaxDenom": 50000.0
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 23118,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/454030c7-3d87-4cb7-a27a-dd02a0267d6d/download/majorprefroad.fgb"
+  },
+  {
+   "id": "pref-road",
+   "name": "一般県道",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/150d45d3-9d0f-4638-bc3d-9372d14f0bd0/download/prefroad.geojson",
+   "checked": true,
+   "minZoom": 9,
+   "pane": 720,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#f7fabf",
+     "opacity": 1.0,
+     "cap": "square",
+     "join": "bevel",
+     "weightPx": 3.25,
+     "raw": "0.86MM"
+    }
+   },
+   "label": {
+    "field": "SAFIELD000",
+    "expression": null,
+    "sizePx": 15.1,
+    "raw": "4MM",
+    "color": "#f8d29d",
+    "rotationField": null,
+    "quadOffset": 4,
+    "placement": 3,
+    "overlap": "PreventOverlap",
+    "minZoom": 14,
+    "rawScaleMaxDenom": 50000.0
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 31051,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/b5ce5c78-4f5b-4933-a06d-19ecb6e93726/download/prefroad.fgb"
+  },
+  {
+   "id": "pref-road-unopened",
+   "name": "一般県道（未共用）",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/6733b9c5-80b1-4cdd-acde-fed90a8aa1f1/download/prefroad_unopened.geojson",
+   "checked": true,
+   "minZoom": 9,
+   "pane": 710,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#f7fabf",
+     "opacity": 1.0,
+     "cap": "square",
+     "join": "bevel",
+     "weightPx": 3.25,
+     "raw": "0.86MM",
+     "dash": [
+      13.0,
+      6.5
+     ],
+     "dashUnit": "px",
+     "rawDash": "line_style=dash (Qt DashLine近似)"
+    }
+   },
+   "label": {
+    "field": "SAFIELD000",
+    "expression": null,
+    "sizePx": 15.1,
+    "raw": "4MM",
+    "color": "#f8d29d",
+    "rotationField": null,
+    "quadOffset": 4,
+    "placement": 3,
+    "overlap": "PreventOverlap",
+    "minZoom": 14,
+    "rawScaleMaxDenom": 50000.0
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 1498,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/1728cc3c-538e-44f4-ba19-1057889cbeac/download/prefroad_unopened.fgb"
+  },
+  {
+   "id": "municipal-road",
+   "name": "市道路線",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/f8076b3d-7056-49fe-9f23-524b91f3be21/download/municipalroad.geojson",
+   "checked": true,
+   "minZoom": 13,
+   "maxZoom": 18,
+   "pane": 700,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#38b0c4",
+     "opacity": 1.0,
+     "cap": "round",
+     "join": "round",
+     "weightPx": 1.74,
+     "raw": "0.46MM"
+    },
+    "originalRenderer": "RuleRenderer（縮尺のみ: 1:1500/1:1250より拡大でalpha=0）"
+   },
+   "label": {
+    "field": null,
+    "expression": "\"路線番号\"  || '　' || \"路線名\"",
+    "sizePx": 18.9,
+    "raw": "5MM",
+    "color": "#38b0c4",
+    "rotationField": null,
+    "quadOffset": 4,
+    "placement": 3,
+    "overlap": "AllowOverlapAtNoCost",
+    "minZoom": 16,
+    "rawScaleMaxDenom": 7500.0,
+    "maxZoom": 18,
+    "rawScaleMinDenom": 1500.0
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 3881445,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/b715b110-37e8-41d3-ae31-29cdbd618a0f/download/municipalroad.fgb"
+  },
+  {
+   "id": "municipal-road-unopened",
+   "name": "市道路線（未供用）",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/d0827257-4799-4b1e-9d90-e798a32d39be/download/municipalroad_unopened.geojson",
+   "checked": true,
+   "minZoom": 13,
+   "maxZoom": 18,
+   "pane": 690,
+   "opacity": 0.97,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#38b0c4",
+     "opacity": 1.0,
+     "cap": "round",
+     "join": "round",
+     "weightPx": 1.74,
+     "raw": "0.46MM",
+     "dash": [
+      6.96,
+      3.48
+     ],
+     "dashUnit": "px",
+     "rawDash": "line_style=dash (Qt DashLine近似)"
+    },
+    "originalRenderer": "RuleRenderer（縮尺のみ: 1:1500/1:1250より拡大でalpha=0）"
+   },
+   "label": {
+    "field": null,
+    "expression": "\"路線番号\"  || '　' || \"路線名\"",
+    "sizePx": 18.9,
+    "raw": "5MM",
+    "color": "#38b0c4",
+    "rotationField": null,
+    "quadOffset": 4,
+    "placement": 3,
+    "overlap": "AllowOverlapAtNoCost",
+    "minZoom": 16,
+    "rawScaleMaxDenom": 7500.0
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 5406,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/7d1c170b-1c35-41e1-bf5a-12dcfcc89ed3/download/municipalroad_unopened.fgb"
+  },
+  {
+   "id": "road-section-no",
+   "name": "区間番号",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/fe262ddb-add6-45a8-adef-133f2d278805/download/roadsection_no.geojson",
+   "checked": true,
+   "minZoom": 19,
+   "pane": 680,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": null,
+    "originalRenderer": "nullSymbol"
+   },
+   "label": {
+    "field": "名称",
+    "expression": null,
+    "sizeM": 2.5,
+    "color": "#383838",
+    "rotationField": "回転角度",
+    "quadOffset": 5,
+    "placement": 1,
+    "overlap": "PreventOverlap",
+    "minZoom": 19,
+    "sizeExpression": "to_real(array_get(string_to_array(\"文字サイズ\", ':'), 0))",
+    "letterSpacingExpression": "to_real(array_get(string_to_array(\"文字サイズ\", ':'), 2))",
+    "stretchFactorExpression": "(to_real(array_get(string_to_array(\"文字サイズ\", ':'), 1)) / to_real(array_get(string_to_array(\"文字サイズ\", ':'), 0))) * 100",
+    "rotationExpression": "0- \"回転角度\"",
+    "rotationSign": -1
+   },
+   "isAnnotation": true,
+   "isLeader": false,
+   "sizeBytes": 10997370,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/641890ce-87a8-43dd-b302-2cf5982b5b64/download/roadsection_no.fgb"
+  },
+  {
+   "id": "road-section-leader",
+   "name": "区間引出線",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/e9ada44b-8723-43b6-9b8c-1f0b6b98cfb4/download/roadsection_leader.geojson",
+   "checked": true,
+   "minZoom": 19,
+   "pane": 670,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "line",
+     "color": "#383838",
+     "opacity": 1.0,
+     "cap": "square",
+     "join": "bevel",
+     "weightPx": 0.38,
+     "raw": "0.1MM"
+    }
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": true,
+   "sizeBytes": 807318,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/49e37109-29d7-429c-914c-c5234b749ffa/download/roadsection_leader.fgb"
+  },
+  {
+   "id": "road-section-area",
+   "name": "区間区域",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/ce3538cc-93be-46ed-9425-a422e7c82e6c/download/roadsection_area.geojson",
+   "checked": true,
+   "minZoom": 13,
+   "pane": 660,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "rule",
+    "rules": [
+     {
+      "label": "道路区域線",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 92010",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.57,
+       "raw": "0.15MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9201
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 100000.0,
+      "minZoom": 13,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "区間割線（起点・終点）",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 92110",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 1.13,
+       "raw": "0.3MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9211
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 5000.0,
+      "minZoom": 17,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "区間割線",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 92120",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 1.13,
+       "raw": "0.3MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9212
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     }
+    ]
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 18463821,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/88d6e1d9-0ef2-423a-bc5a-1ba89005d09a/download/roadsection_area.fgb"
+  },
+  {
+   "id": "road-anno",
+   "name": "注記表示",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/27c35d0e-b0b4-42d3-915e-0c3ac4423e4b/download/roadanno.geojson",
+   "checked": true,
+   "minZoom": 19,
+   "pane": 650,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "rule",
+    "rules": [
+     {
+      "label": "路線番号",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 91010",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#c7cc63",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9101
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "路線名称",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 91020",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#55cfe5",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9102
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 2500.0,
+      "minZoom": 18,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "起点記号",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 91040",
+      "symbol": {
+       "kind": "marker",
+       "shape": "svg",
+       "sizeM": 4.0,
+       "opacity": 1.0,
+       "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n<svg width=\"100%\" height=\"100%\" viewBox=\"0 0 48 36\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\" xmlns:serif=\"http://www.serif.com/\" style=\"fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;\">\n    <g transform=\"matrix(1.297297,0,0,1.297297,-9.516652,-9.157534)\">\n        <path d=\"M32.459551,28.130479C30.025009,31.885565 25.796698,34.371924 20.992249,34.371924C13.455024,34.371924 7.335753,28.252654 7.335753,20.715428C7.335753,13.178203 13.455024,7.058932 20.992249,7.058932C25.796698,7.058932 30.025009,9.545291 32.459551,13.300378L43.753076,13.300378L43.753076,28.130479L32.459551,28.130479Z\" style=\"fill:rgb(235,235,235);fill-opacity:0;\"/>\n        <path d=\"M32.459551,28.130479C30.025009,31.885565 25.796698,34.371924 20.992249,34.371924C13.455024,34.371924 7.335753,28.252654 7.335753,20.715428C7.335753,13.178203 13.455024,7.058932 20.992249,7.058932C25.796698,7.058932 30.025009,9.545291 32.459551,13.300378L43.753076,13.300378L43.753076,28.130479L32.459551,28.130479ZM32.459551,26.764829L42.387426,26.76483L42.387413,14.666027L32.459551,14.666027C31.996743,14.666027 31.565427,14.43163 31.313658,14.043296C29.122307,10.663312 25.316772,8.424582 20.992249,8.424582C14.208746,8.424582 8.701403,13.931925 8.701403,20.715428C8.701403,27.498931 14.208746,33.006275 20.992249,33.006275C25.316772,33.006275 29.122307,30.767544 31.313658,27.38756C31.565427,26.999226 31.996743,26.764829 32.459551,26.764829Z\" style=\"fill:rgb(136,136,136);\"/>\n    </g>\n</svg>\n",
+       "anchorX": 0,
+       "anchorY": 1
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9104
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 2500.0,
+      "minZoom": 18,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "終点記号",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 91050",
+      "symbol": {
+       "kind": "marker",
+       "shape": "svg",
+       "sizeM": 4.0,
+       "opacity": 1.0,
+       "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n<svg width=\"100%\" height=\"100%\" viewBox=\"0 0 48 36\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\" xmlns:serif=\"http://www.serif.com/\" style=\"fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;\">\n    <g transform=\"matrix(0,1.536,-1.536,0,61.607777,-29.498033)\">\n        <path d=\"M36.89,32.42L36.89,40.109L24.587,40.109L24.587,32.42L19.204,32.42L30.739,9.351L42.273,32.42L36.89,32.42Z\" style=\"fill:rgb(255,251,79);fill-opacity:0;\"/>\n        <path d=\"M36.89,32.42L36.89,40.109L24.587,40.109L24.587,32.42L19.204,32.42L30.739,9.351L42.273,32.42L36.89,32.42ZM36.89,31.266L40.407,31.266L30.739,11.93L21.071,31.266L24.587,31.266C25.224,31.266 25.74,31.783 25.74,32.42L25.741,38.956L35.737,38.956L35.737,32.42C35.737,31.783 36.253,31.266 36.89,31.266Z\" style=\"fill:rgb(136,136,136);\"/>\n    </g>\n</svg>\n",
+       "anchorX": 2,
+       "anchorY": 1
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9105
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 2500.0,
+      "minZoom": 18,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "起点地番",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 91060",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#7f30e1",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9106
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "終点地番",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 91070",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#7fe16e",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9107
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "幅員数値",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 91112",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#d8c26a",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9111
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 2
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "自動車交通不能_注記",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 911922",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#5dd187",
+       "fillOpacity": 0.004,
+       "color": "#232323",
+       "opacity": 0.004,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9119
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 22
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "縦断勾配数値",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 912111",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#b5e751",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9121
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 11
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "曲線半径数値",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 912211",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#f068d0",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9122
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 11
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "側溝表示",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 913111",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#66a0c9",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9131
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 11
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "舗装種別",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 91320",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#cf9f68",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9132
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "橋梁番号",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 914111",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#f04e13",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9141
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 11
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "橋梁名称",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 914113",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#4323d0",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9141
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 13
+        }
+       ]
+      },
+      "scaleMaxDenom": 2500.0,
+      "minZoom": 18,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "橋梁寸法",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 914114",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#0dddc5",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9141
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 14
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "鉄道交差番号",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 914211",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#ce4dd2",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9142
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 11
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "鉄道交差名称",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 914213",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#ae36dd",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9142
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 13
+        }
+       ]
+      },
+      "scaleMaxDenom": 2500.0,
+      "minZoom": 18,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "鉄道交差寸法",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 914214",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#e93835",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9142
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 14
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "トンネル番号",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 914311",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#84dc46",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9143
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 11
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "トンネル名称",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 914313",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#26d03a",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9143
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 13
+        }
+       ]
+      },
+      "scaleMaxDenom": 2500.0,
+      "minZoom": 18,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "トンネル寸法",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 914314",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#747acd",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9143
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 14
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     },
+     {
+      "label": "横断管寸法",
+      "filter": " \"分類コーA\"  ||  \"図形区分\"  = 915112",
+      "symbol": {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#e53964",
+       "fillOpacity": 0.0,
+       "color": "#232323",
+       "opacity": 0.0,
+       "sizePx": 7.56,
+       "raw": "2MM",
+       "weightPx": 0.0
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9151
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 12
+        }
+       ]
+      },
+      "scaleMaxDenom": 1500.0,
+      "minZoom": 19,
+      "scaleMinDenom": 1.0
+     }
+    ]
+   },
+   "label": {
+    "field": "名称",
+    "expression": null,
+    "sizeM": 3.0,
+    "color": "#383838",
+    "rotationField": "回転角度",
+    "quadOffset": 2,
+    "placement": 1,
+    "overlap": "AllowOverlapIfRequired",
+    "minZoom": 19,
+    "sizeExpression": "to_real(array_get(string_to_array(\"文字サイズ\", ':'), 0))",
+    "letterSpacingExpression": "to_real(array_get(string_to_array(\"文字サイズ\", ':'), 2))",
+    "stretchFactorExpression": "(to_real(array_get(string_to_array(\"文字サイズ\", ':'), 1)) / to_real(array_get(string_to_array(\"文字サイズ\", ':'), 0))) * 100",
+    "rotationExpression": "0- \"回転角度\"",
+    "rotationSign": -1
+   },
+   "isAnnotation": true,
+   "isLeader": false,
+   "sizeBytes": 34196743,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/b86f8ac2-fd8e-4da2-b2f3-a97feb442c3c/download/roadanno.fgb"
+  },
+  {
+   "id": "road-anno-leader",
+   "name": "幅員表示",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/b5adab31-61e9-4f9a-a516-a9edde9b73ff/download/roadanno_leader.geojson",
+   "checked": true,
+   "minZoom": 19,
+   "pane": 640,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "categorized",
+    "field": null,
+    "expression": "\"分類コーA\"  ||  \"図形区分\"",
+    "categories": [
+     {
+      "value": "91030",
+      "label": "路線引出線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9103
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 0
+        }
+       ]
+      }
+     },
+     {
+      "value": "91122",
+      "label": "幅員線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.57,
+       "raw": "0.15MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9112
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 2
+        }
+       ]
+      }
+     },
+     {
+      "value": "911299",
+      "label": "幅員線ティック",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9112
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 99
+        }
+       ]
+      }
+     },
+     {
+      "value": "91132",
+      "label": "幅員引出線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9113
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 2
+        }
+       ]
+      }
+     },
+     {
+      "value": "911822",
+      "label": "自動車交通不能_旗揚げ線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9118
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 22
+        }
+       ]
+      }
+     },
+     {
+      "value": "912112",
+      "label": "縦断勾配範囲線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9121
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 12
+        }
+       ]
+      }
+     },
+     {
+      "value": "912113",
+      "label": "縦断勾配旗揚げ線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9121
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 13
+        }
+       ]
+      }
+     },
+     {
+      "value": "912213",
+      "label": "曲線半径旗揚げ線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9122
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 13
+        }
+       ]
+      }
+     },
+     {
+      "value": "913211",
+      "label": "舗装界",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.57,
+       "raw": "0.15MM",
+       "dash": [
+        1.25,
+        1.25
+       ],
+       "dashUnit": "m"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9132
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 11
+        }
+       ]
+      }
+     },
+     {
+      "value": "913212",
+      "label": "舗装種別引出線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.57,
+       "raw": "0.15MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9132
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 12
+        }
+       ]
+      }
+     },
+     {
+      "value": "914112",
+      "label": "橋梁引出線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9141
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 12
+        }
+       ]
+      }
+     },
+     {
+      "value": "914212",
+      "label": "鉄道交差引出線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9142
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 12
+        }
+       ]
+      }
+     },
+     {
+      "value": "914312",
+      "label": "トンネル旗揚げ線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9143
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 12
+        }
+       ]
+      }
+     },
+     {
+      "value": "915113",
+      "label": "横断管引出線",
+      "symbol": {
+       "kind": "line",
+       "color": "#383838",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 0.38,
+       "raw": "0.1MM"
+      },
+      "when": {
+       "all": [
+        {
+         "field": "分類コーA",
+         "op": "=",
+         "value": 9151
+        },
+        {
+         "field": "図形区分",
+         "op": "=",
+         "value": 13
+        }
+       ]
+      }
+     }
+    ],
+    "defaultSymbol": null
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": true,
+   "sizeBytes": 35868844,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/24d37a1f-b57c-4696-9a38-1d07c3137c4a/download/roadanno_leader.fgb"
+  },
+  {
+   "id": "road-centerline",
+   "name": "中心線",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/6b63f677-f9e3-4e19-99a1-53ea834dbb0e/download/roadcenterline.geojson",
+   "checked": true,
+   "minZoom": 19,
+   "pane": 630,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "symbols": [
+      {
+       "kind": "line",
+       "color": "#888888",
+       "opacity": 1.0,
+       "cap": "square",
+       "join": "bevel",
+       "weightPx": 1.13,
+       "raw": "0.3MM",
+       "dash": [
+        0.75,
+        0.25
+       ],
+       "dashUnit": "m"
+      },
+      {
+       "kind": "marker",
+       "shape": "circle",
+       "fillColor": "#fcfcfc",
+       "fillOpacity": 1.0,
+       "color": "#888888",
+       "opacity": 1.0,
+       "sizePx": 5.67,
+       "raw": "1.5MM",
+       "weightPx": 0.0,
+       "placements": "LastVertex|FirstVertex",
+       "rotate": true,
+       "intervalPx": 11.34,
+       "rawInterval": "3MM"
+      }
+     ]
+    }
+   },
+   "label": {
+    "field": null,
+    "expression": "'(' || \"k_num\" || ')'",
+    "sizePx": 13.33,
+    "raw": "10Point",
+    "color": "#ffffff",
+    "opacity": 0.0,
+    "rotationField": null,
+    "quadOffset": 4,
+    "placement": 2,
+    "overlap": "PreventOverlap",
+    "minZoom": 19,
+    "rawScaleMaxDenom": 1000.0
+   },
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 5630169,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/36d8e079-7bec-426a-b3c3-885dea40b922/download/roadcenterline.fgb"
+  },
+  {
+   "id": "road-sidewalk",
+   "name": "歩道部",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/4091cb13-ce51-4172-a763-71f0f0c4d605/download/roadsidewalk.geojson",
+   "checked": true,
+   "minZoom": 16,
+   "pane": 620,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "fill",
+     "fillColor": "#71f80e",
+     "fillOpacity": 0.145,
+     "color": "#71a989",
+     "opacity": 1.0,
+     "join": "bevel",
+     "weightPx": 0.98,
+     "raw": "0.26MM"
+    }
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 1739925,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/99ecea05-d1b1-41b0-93fa-44889bf77821/download/roadsidewalk.fgb"
+  },
+  {
+   "id": "roadway",
+   "name": "道路部",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/e83bcaf1-7513-4e8d-986f-0bdb99486380/download/roadway.geojson",
+   "checked": true,
+   "minZoom": 16,
+   "pane": 610,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "fill",
+     "fillColor": "#fdfd04",
+     "fillOpacity": 0.216,
+     "color": "#fba778",
+     "opacity": 1.0,
+     "join": "bevel",
+     "weightPx": 0.98,
+     "raw": "0.26MM"
+    }
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 15823106,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/48fd84a5-a798-4c6e-99cf-9179e8e87f3f/download/roadway.fgb"
+  },
+  {
+   "id": "road-row",
+   "name": "道路敷",
+   "url": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/c4446b7e-770e-4b9d-8ada-cc0bd1dca487/download/roadrow.geojson",
+   "checked": true,
+   "minZoom": 16,
+   "pane": 600,
+   "opacity": 1.0,
+   "renderer": {
+    "type": "single",
+    "symbol": {
+     "kind": "fill",
+     "fillColor": "#fdfd04",
+     "fillOpacity": 0.102,
+     "color": "#fba778",
+     "opacity": 1.0,
+     "join": "bevel",
+     "weightPx": 0.98,
+     "raw": "0.26MM"
+    }
+   },
+   "label": null,
+   "isAnnotation": false,
+   "isLeader": false,
+   "sizeBytes": 15821706,
+   "fgbUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/7f56eadb-b9f6-4c01-ba74-c100b71ebbc5/download/roadrow.fgb"
+  }
+ ],
+ "basemaps": [
+  {
+   "id": "hyogo-cs",
+   "name": "兵庫県50㎝メッシュCS立体図",
+   "url": "https://rinya-hyogo.geospatial.jp/2023/rinya/tile/csmap/{z}/{x}/{y}.png",
+   "attribution": "兵庫県50㎝メッシュCS立体図",
+   "maxNativeZoom": 18,
+   "minZoom": 8,
+   "checked": false
+  },
+  {
+   "id": "osm",
+   "name": "OpenStreetMap",
+   "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+   "attribution": "© OpenStreetMap contributors",
+   "maxNativeZoom": 19,
+   "minZoom": 0,
+   "checked": true
+  },
+  {
+   "id": "gsi-pale",
+   "name": "地理院淡色地図",
+   "url": "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
+   "attribution": "地理院タイル",
+   "maxNativeZoom": 18,
+   "minZoom": 5,
+   "checked": false
+  },
+  {
+   "id": "gsi-photo",
+   "name": "地理院全国最新写真",
+   "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+   "attribution": "地理院タイル",
+   "maxNativeZoom": 18,
+   "minZoom": 2,
+   "checked": false
+  }
+ ],
+ "qgzUrl": "https://www.geospatial.jp/ckan/dataset/3a966563-fcb6-40de-bd03-0ed0707fa57d/resource/ed67dfdb-b916-44b2-a9dd-d337782dacc0/download/road-register.qgz",
+ "qgzName": "Road Register.qgz"
+}
