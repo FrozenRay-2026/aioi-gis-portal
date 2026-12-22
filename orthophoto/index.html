@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【非公式】あいおい航空写真マップ｜相生市航空写真 公開型GIS</title>
+<meta name="description" content="相生市内の航空写真（Cloud Optimized GeoTIFF）です。北部（ortho15_cogN.tif）と南部（ortho15_cogS.tif）の2枚を、公開先から直接参照して表示します（複製・変換なし）。">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/gis.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="pageTitle">【非公式】あいおい航空写真マップ</h1>
+    <p class="subtitle"><span id="pageSubtitle">相生市航空写真 公開型GIS</span>　<a class="home-link" href="../">あいおい公開型GIS トップ</a></p>
+  </div>
+  <button id="panelToggle" type="button" aria-expanded="true">レイヤ</button>
+</header>
+<div id="layout">
+  <aside id="panel">
+    <p class="notice"><strong>個人運営・非公式</strong>のサイトです。相生市とは無関係です。公式の施設情報ではありません。</p>
+    <section>
+      <h2>レイヤ</h2>
+      <p class="hint">拡大すると、縮尺に応じてレイヤが読み込まれて表示されます（最大zoom22）。背景地図は重ね合わせできます。</p>
+      <div id="layerTree"></div>
+    </section>
+    <section>
+      <h2>凡例</h2>
+      <div id="legend"></div>
+    </section>
+    <section class="about">
+      <h2>出典・ライセンス</h2>
+      <p id="sourceLine"></p>
+      <p id="licenseLine"></p>
+      <p>データは複製・保存せず、公開先のデータをブラウザから直接参照して表示しています。表示される内容は公開先の最新データに従います。</p>
+      <p><a id="sourceLink" href="#" target="_blank" rel="noopener">元データ（カタログ）</a><br>
+      <span id="qgzLine"><a id="qgzLink" href="#">QGISプロジェクト</a></span></p>
+      <p>図式は同QGISプロジェクトのレイヤ構成・条件色・線種・記号・注記をWebで再現したものです。</p>
+    </section>
+  </aside>
+  <main>
+    <div id="map" aria-label="【非公式】あいおい航空写真マップ"></div>
+    <div id="copyrightLabel" hidden></div>
+    <div id="zoomHint" hidden></div>
+    <section id="attrPanel" hidden>
+      <button id="attrClose" type="button" aria-label="属性パネルを閉じる">×</button>
+      <h2 id="attrTitle">属性</h2>
+      <div id="attrBody"></div>
+    </section>
+  </main>
+</div>
+<footer id="footerLine"></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../assets/gis.js"></script>
+</body>
+</html>

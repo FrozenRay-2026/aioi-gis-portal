@@ -1,0 +1,151 @@
+{
+ "basemaps": [
+  {
+   "attribution": "© OpenStreetMap contributors",
+   "checked": true,
+   "id": "osm",
+   "maxNativeZoom": 19,
+   "minZoom": 0,
+   "name": "OpenStreetMap",
+   "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+  }
+ ],
+ "datasetTitle": "相生市航空写真",
+ "description": "相生市内の航空写真（Cloud Optimized GeoTIFF）です。北部（ortho15_cogN.tif）と南部（ortho15_cogS.tif）の2枚を、公開先から直接参照して表示します（複製・変換なし）。",
+ "initialView": {
+  "lat": 34.817298,
+  "lon": 134.474173,
+  "zoom": 18
+ },
+ "layers": [
+  {
+   "alphaBand": 4,
+   "attribution": "出典：相生市「相生市航空写真」（PDL1.0）",
+   "bands": [
+    "R",
+    "G",
+    "B",
+    "A"
+   ],
+   "bounds": {
+    "xmax": 16000,
+    "xmin": 6400,
+    "ymax": -129000,
+    "ymin": -139200
+   },
+   "boundsWgs84": {
+    "east": 134.508274,
+    "north": 34.83716,
+    "south": 34.745101,
+    "west": 134.403232
+   },
+   "checked": true,
+   "compression": "webp",
+   "crs": "EPSG:6673",
+   "description": "相生市南部の航空写真（Cloud Optimized GeoTIFF）",
+   "fileSizeBytes": 981040788,
+   "height": 68000,
+   "id": "ortho15-cogs",
+   "isAnnotation": false,
+   "isLeader": false,
+   "kind": "cog",
+   "label": null,
+   "maxNativeZoom": 20,
+   "maxZoom": 22,
+   "minZoom": 0,
+   "name": "ortho15_cogS",
+   "opacity": 1,
+   "overviews": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+   ],
+   "pane": 420,
+   "pixelSizeM": 0.15,
+   "proj4": "+proj=tmerc +lat_0=36 +lon_0=134.333333333333 +k=0.9999 +x_0=0 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs",
+   "renderer": null,
+   "tileSize": 512,
+   "url": "https://www.geospatial.jp/ckan/dataset/2a71ed63-f220-409a-ade0-796ab3cbdc2a/resource/b029eeee-b2fd-4650-9378-bc11e12d5244/download/ortho15_cogs.tif",
+   "width": 64000
+  },
+  {
+   "alphaBand": 4,
+   "attribution": "出典：相生市「相生市航空写真」（PDL1.0）",
+   "bands": [
+    "R",
+    "G",
+    "B",
+    "A"
+   ],
+   "bounds": {
+    "xmax": 15200.05,
+    "xmin": 6400,
+    "ymax": -119400,
+    "ymin": -129000
+   },
+   "boundsWgs84": {
+    "east": 134.499702,
+    "north": 34.923703,
+    "south": 34.837066,
+    "west": 134.40331
+   },
+   "checked": true,
+   "compression": "webp",
+   "crs": "EPSG:6673",
+   "description": "相生市北部の航空写真（Cloud Optimized GeoTIFF）",
+   "fileSizeBytes": 988624820,
+   "height": 64000,
+   "id": "ortho15-cogn",
+   "isAnnotation": false,
+   "isLeader": false,
+   "kind": "cog",
+   "label": null,
+   "maxNativeZoom": 20,
+   "maxZoom": 22,
+   "minZoom": 0,
+   "name": "ortho15_cogN",
+   "opacity": 1,
+   "overviews": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "pane": 410,
+   "pixelSizeM": 0.15,
+   "proj4": "+proj=tmerc +lat_0=36 +lon_0=134.333333333333 +k=0.9999 +x_0=0 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs",
+   "renderer": null,
+   "tileSize": 512,
+   "url": "https://www.geospatial.jp/ckan/dataset/2a71ed63-f220-409a-ade0-796ab3cbdc2a/resource/cede289c-ebf7-4796-890a-ebdd449c5069/download/ortho15_cogn.tif",
+   "width": 58667
+  }
+ ],
+ "license": "公共データ利用規約第1.0版（PDL1.0）",
+ "notes": [
+  "出典：相生市「相生市航空写真」（公共データ利用規約第1.0版（PDL1.0））",
+  "QGISプロジェクト（aioiorthophoto.qgs）にCopyrightLabel等の注記・出典表示の設定はない。出典は本サイト側で表示すること。",
+  "COGにはGeoKey（CRS）が埋め込まれていない。CRSはCKANメタデータとQGISプロジェクトに基づきEPSG:6673（JGD2011 / Japan Plane Rectangular CS V）として設定側で明示する。",
+  "表示手段は未実装（検証結果はnotes-orthophoto.md参照）。kind:\"cog\"はスキーマ拡張で、共通エンジン側にCOG描画（Range取得＋WebPタイル復号＋EPSG:6673→EPSG:3857変換）の実装が必要。"
+ ],
+ "slug": "orthophoto",
+ "sourceUrl": "https://city.himeji.gkan.jp/gkan/dataset/aioiorthophoto",
+ "title": "【非公式】あいおい航空写真マップ",
+ "tree": [
+  {
+   "layer": "ortho15-cogs"
+  },
+  {
+   "layer": "ortho15-cogn"
+  }
+ ],
+ "qgzUrl": "https://www.geospatial.jp/ckan/dataset/2a71ed63-f220-409a-ade0-796ab3cbdc2a/resource/6f78cb09-ba02-4c40-8576-50d398dd8c75/download/ortho15_cog.qgz",
+ "qgzName": "ortho15_cog.qgz"
+}
