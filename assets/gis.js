@@ -1,9 +1,21 @@
 /* 【非公式】あいおい公開型GIS 共通エンジン
-   データは複製・保存せず、公開先GeoJSON/COGをブラウザから直接参照する。
+   データは複製・保存せず、中継（aioi-gis-proxy）経由で公開先GeoJSON/COGを参照する。
+   中継が使えない場合は公開先への直接参照にフォールバックする。
    図式は各データセットのQGISプロジェクト（qgz）の値を config.json に抽出して再現する。 */
 (function () {
 'use strict';
 var LAT = 34.83;
+var PROXY_BASE = 'https://aioi-gis-proxy.chaton-rw.workers.dev/proxy?url=';
+function dataUrl(url, source) {
+  if (!url || source === 'direct') return url;
+  try {
+    var host = new URL(url).hostname;
+    if (host === 'www.geospatial.jp' || host === 'gsic-opendata.s3.amazonaws.com') {
+      return PROXY_BASE + encodeURIComponent(url);
+    }
+  } catch (e) {}
+  return url;
+}
 function pxPerMeter(zoom) { return 256 * Math.pow(2, zoom) / (40075016.686 * Math.cos(LAT * Math.PI / 180)); }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -25,7 +37,7 @@ function init(cfg) {
     var cl = document.getElementById('copyrightLabel');
     cl.innerHTML = cfg.notes.map(esc).join('<br>'); cl.hidden = false;
   }
-  document.getElementById('footerLine').textContent = '個人運営・非公式｜相生市とは無関係です｜出典：' + cfg.datasetTitle + '（PDL1.0）｜データは公開先を直接参照';
+  document.getElementById('footerLine').textContent = '個人運営・非公式｜相生市とは無関係です｜出典：' + cfg.datasetTitle + '（PDL1.0）｜データは中継経由で公開先を参照（複製なし）';
 
   var iv = cfg.initialView || { lat: 34.828, lon: 134.442, zoom: 17 };
   var map = L.map('map', { maxZoom: 22, zoomControl: true }).setView([iv.lat, iv.lon], iv.zoom);
@@ -76,11 +88,13 @@ function init(cfg) {
         if (state.noteEl) state.noteEl.textContent = '（読み込み再試行中… ' + attempt + '/' + (waits.length - 1) + '）';
         await new Promise(function (res) { setTimeout(res, waits[attempt]); });
       }
+      /* 中継を2回試し、だめなら直接参照にフォールバック */
+      var source = attempt < 2 ? 'proxy' : 'direct';
       try {
-        if (state.def.kind === 'cog') { await buildCogLayer(state); }
-        else if (state.def.fgbUrl && (!state.def.url || (state.def.sizeBytes || 0) > 8000000)) { await loadFgbBbox(state); }
+        if (state.def.kind === 'cog') { await buildCogLayer(state, source); }
+        else if (state.def.fgbUrl && (!state.def.url || (state.def.sizeBytes || 0) > 8000000)) { await loadFgbBbox(state, source); }
         else {
-          var res = await fetch(state.def.url);
+          var res = await fetch(dataUrl(state.def.url, source));
           if (!res.ok) throw new Error('HTTP ' + res.status);
           state.data = await res.json();
           state.layer = buildLayer(state);
@@ -95,13 +109,13 @@ function init(cfg) {
     }
   }
 
-  async function loadFgbBbox(state) {
-    /* 大容量レイヤはFGBを表示範囲だけRange取得（公開先直接参照、複製なし） */
+  async function loadFgbBbox(state, source) {
+    /* 大容量レイヤはFGBを表示範囲だけRange取得（中継経由、複製なし） */
     if (!window.flatgeobuf) await loadScript('https://unpkg.com/flatgeobuf@3.37.1/dist/flatgeobuf-geojson.min.js');
     var b = map.getBounds().pad(0.3);
     var rect = { minX: b.getWest(), minY: b.getSouth(), maxX: b.getEast(), maxY: b.getNorth() };
     var features = [];
-    for await (var f of flatgeobuf.deserialize(state.def.fgbUrl, rect)) {
+    for await (var f of flatgeobuf.deserialize(dataUrl(state.def.fgbUrl, source), rect)) {
       features.push(f);
       if (features.length >= 60000) break;
     }
@@ -110,13 +124,13 @@ function init(cfg) {
     if (state.layer && map.hasLayer(state.layer)) map.removeLayer(state.layer);
     state.layer = buildLayer(state);
   }
-  async function buildCogLayer(state) {
-    /* COG直接参照: geotiff.jsでRange取得し、EPSG:6673→Webメルカトル変換してGridLayer描画。
-       データは複製・変換せず公開先を直接参照する。 */
+  async function buildCogLayer(state, source) {
+    /* COG参照: geotiff.jsでRange取得し、EPSG:6673→Webメルカトル変換してGridLayer描画。
+       中継経由（COGのRangeは中継がS3署名URLへリダイレクト）。データは複製・変換しない。 */
     if (!window.GeoTIFF) await loadScript('https://unpkg.com/geotiff@2.1.3/dist-browser/geotiff.js');
     if (!window.proj4) await loadScript('https://unpkg.com/proj4@2.11.0/dist/proj4.js');
     var def = state.def;
-    var tiff = await GeoTIFF.fromUrl(def.url);
+    var tiff = await GeoTIFF.fromUrl(dataUrl(def.url, source));
     var imageCount = await tiff.getImageCount();
     var to6673 = proj4(def.proj4);
     var CogLayer = L.GridLayer.extend({
