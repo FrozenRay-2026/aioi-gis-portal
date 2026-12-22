@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://frozenray-2026.github.io/aioi-gis-portal/sitemap.xml
