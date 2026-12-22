@@ -25,7 +25,7 @@ fetch('config.json').then(function (r) { if (!r.ok) throw new Error('config'); r
 });
 
 function init(cfg) {
-  document.title = cfg.title + '｜' + cfg.datasetTitle + ' 公開型GIS';
+  document.title = cfg.datasetTitle + '｜【非公式】あいおい公開型GIS';
   document.getElementById('pageTitle').textContent = cfg.title;
   document.getElementById('pageSubtitle').textContent = cfg.datasetTitle + ' 公開型GIS';
   document.getElementById('sourceLine').textContent = '出典：' + cfg.datasetTitle + '（姫路市・播磨圏域連携中枢都市圏オープンデータカタログ）';
@@ -69,10 +69,15 @@ function init(cfg) {
   /* 同時取得2件制限＋自動再試行 */
   var loadQueue = [], activeLoads = 0;
   function loadLayer(state) {
+    if (state.loading) return; /* 読み込み中・キュー待ちの重複投入を防ぐ（枠を塞がない） */
     state.loading = true; state.error = false;
     if (state.noteEl) { state.noteEl.textContent = '（読み込み中…）'; state.noteEl.className = 'layer-note loading'; }
     loadQueue.push(state);
-    loadQueue.sort(function (a, b) { return (a.def.minZoom || 0) - (b.def.minZoom || 0); });
+    /* 小さいレイヤ（注記のある路線網等）を先に読み、大容量FGBで枠を塞がない */
+    loadQueue.sort(function (a, b) {
+      var dz = (a.def.minZoom || 0) - (b.def.minZoom || 0);
+      return dz !== 0 ? dz : (a.def.sizeBytes || 0) - (b.def.sizeBytes || 0);
+    });
     pump();
   }
   function pump() {
@@ -94,12 +99,20 @@ function init(cfg) {
         if (state.def.kind === 'cog') { await buildCogLayer(state, source); }
         else if (state.def.fgbUrl && (!state.def.url || (state.def.sizeBytes || 0) > 8000000)) { await loadFgbBbox(state, source); }
         else {
-          var res = await fetch(dataUrl(state.def.url, source));
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          state.data = await res.json();
+          /* 接続が止まったまま枠を塞がないようタイムアウトを付ける */
+          var ctrl = window.AbortController ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
+          try {
+            var res = await fetch(dataUrl(state.def.url, source), ctrl ? { signal: ctrl.signal } : undefined);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            state.data = await res.json();
+          } finally { if (timer) clearTimeout(timer); }
           state.layer = buildLayer(state);
         }
-        state.error = false; state.loading = false; refreshAll(); return;
+        state.error = false; state.loading = false;
+        /* 描画側の例外で取得失敗扱いにして再取得しない */
+        try { refreshAll(); } catch (e2) { if (window.console) console.error(e2); }
+        return;
       } catch (e) {
         if (attempt === waits.length - 1) {
           state.error = true; state.loading = false;
@@ -510,8 +523,11 @@ function init(cfg) {
     var ppm = pxPerMeter(zoom);
     var fontPx = lab.sizeM != null ? clamp(lab.sizeM * ppm, 8, 60) : (lab.sizePx || 11);
     var placed = [];
-    var collide = zoom < 19;
+    /* QGISで重なり許可（AllowOverlapAtNoCost等）の注記は衝突回避で間引かない。
+       市道路線注記はこれに該当し、zoom19未満でも全て表示する */
+    var collide = zoom < 19 && !(lab.overlap && lab.overlap.indexOf('AllowOverlap') === 0);
     (state.data.features || []).forEach(function (f) {
+      try {
       if (!f.geometry) return;
       var text = labelText(lab, f.properties);
       if (text == null || text === '') return;
@@ -541,6 +557,7 @@ function init(cfg) {
       var bold = lab.bold ? 'font-weight:700;' : '';
       var icon = L.divIcon({ className: 'label-icon', html: '<span class="map-label" style="font-size:' + fpx + 'px;' + bold + 'color:' + esc(lab.color || '#323232') + ';transform:translate(' + anchor.x + ',' + anchor.y + ') rotate(' + rot + 'deg)">' + esc(text).replace(/\\n/g, '<br>') + '</span>', iconSize: [0, 0], iconAnchor: [0, 0] });
       state.labelLayer.addLayer(L.marker(ll, { pane: 'pane' + def.pane, icon: icon, keyboard: false, interactive: false }));
+      } catch (e) { /* 1地物の異常で注記全体・他レイヤの描画を止めない */ }
     });
   }
   function labelText(lab, props) {
@@ -599,7 +616,7 @@ function init(cfg) {
   map.on('moveend zoomend', function () {
     refreshAll();
     states.forEach(function (s) {
-      if (s._fgbBounds && s.checked && !s.loading && !s._fgbBounds.contains(map.getBounds())) {
+      if (s._fgbBounds && s.checked && !s.loading && !s._fgbBounds.contains(map.getBounds())) { /* 読み込み中は破棄・再投入しない */
         s.data = null; loadLayer(s);
       }
     });
