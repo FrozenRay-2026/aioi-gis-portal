@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Open Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#222}
+body{display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#a0001e;color:#fff}
+header h1{margin:0;font-size:20px;line-height:1.25}
+.subtitle{margin:2px 0 0;font-size:12px;opacity:.92}
+#panelToggle{display:none;border:1px solid #fff;background:transparent;color:#fff;border-radius:6px;padding:6px 12px;font-size:14px}
+#layout{flex:1;display:flex;min-height:0}
+#panel{width:300px;flex:0 0 300px;overflow-y:auto;padding:12px 14px;background:#fff;border-right:1px solid #ddd;font-size:13px}
+#panel h2{font-size:14px;margin:16px 0 8px;border-bottom:2px solid #a0001e;padding-bottom:3px}
+#panel section:first-of-type h2{margin-top:10px}
+#panel h3{font-size:12px;margin:10px 0 4px;color:#555}
+.notice{background:#fff3f5;border:1px solid #e5a3ae;border-radius:6px;padding:8px;margin:0}
+.hint{color:#555;margin:0 0 8px}
+main{flex:1;position:relative;min-width:0}
+#map{position:absolute;inset:0}
+footer{padding:5px 12px;font-size:11px;background:#f4f4f4;border-top:1px solid #ddd;color:#444}
+#basemaps label,.layer-row{display:block;padding:3px 0;cursor:pointer}
+.group{margin:8px 0}
+.group-head{display:flex;align-items:center;gap:2px}
+.group-head label{font-weight:700;cursor:pointer}
+.group-toggle{border:0;background:transparent;cursor:pointer;font-size:10px;padding:2px 3px;color:#555}
+.group-children{margin-left:18px;border-left:1px solid #e3e3e3;padding-left:8px}
+.layer-note{color:#777;font-size:11px;margin-left:4px}
+.layer-note.loading{color:#a0001e}
+.layer-note.error{color:#b00020}
+#copyrightLabel{position:absolute;right:8px;bottom:28px;z-index:800;max-width:min(520px,calc(100% - 16px));font-size:10px;line-height:1.45;color:#222;background:rgba(255,255,255,.78);padding:3px 6px;pointer-events:none}
+#zoomHint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:800;background:rgba(255,255,255,.94);border:1px solid #a0001e;color:#7a0016;border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+#attrPanel{position:absolute;right:12px;bottom:12px;z-index:900;width:min(360px,calc(100% - 24px));max-height:55%;overflow:auto;background:rgba(255,255,255,.97);border:1px solid #bbb;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.3);padding:10px 12px}
+#attrPanel h2{font-size:15px;margin:0 28px 8px 0;color:#a0001e}
+#attrClose{position:absolute;right:6px;top:4px;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer}
+#attrBody table{border-collapse:collapse;width:100%;font-size:12px}
+#attrBody th,#attrBody td{border-bottom:1px solid #eee;text-align:left;vertical-align:top;padding:4px 6px;word-break:break-all}
+#attrBody th{width:38%;color:#555;font-weight:600}
+.legend{list-style:none;margin:0;padding:0}
+.legend li{display:flex;align-items:center;gap:8px;padding:3px 0}
+/* 凡例の記号は地図と同じSVG生成関数で描く（凡例専用の近似描画は無い） */
+.legend-sym{display:inline-flex;align-items:center;justify-content:center;flex:0 0 46px;min-height:16px}
+.legend-sym svg{display:block}
+.legend-label{font-family:"Open Sans",sans-serif;font-weight:400;line-height:1.2;white-space:nowrap}
+.about p{line-height:1.55}
+.about a{color:#a0001e}
+/* divIcon symbols / labels */
+.sym-icon,.label-icon{background:transparent;border:0}
+.sym-wrap{position:relative}
+.sym-wrap svg{display:block}
+.mh-letter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Open Sans",sans-serif;font-weight:400;line-height:1;white-space:nowrap;pointer-events:none}
+.map-label{position:absolute;left:0;top:0;font-family:"Open Sans",sans-serif;font-weight:400;line-height:1.2;white-space:nowrap;transform-origin:0 0;pointer-events:none}
+@media (max-width:768px){
+  header h1{font-size:16px}
+  #panelToggle{display:block}
+  #layout{position:relative}
+  #panel{position:absolute;z-index:1000;left:0;top:0;bottom:0;width:min(84vw,320px);box-shadow:4px 0 18px rgba(0,0,0,.25);transition:transform .25s}
+  body.panel-closed #panel{transform:translateX(-105%)}
+  #attrPanel{left:8px;right:8px;bottom:8px;width:auto;max-height:42%}
+  footer{font-size:10px}
+}
+.home-link{color:#fff;text-decoration:underline}
