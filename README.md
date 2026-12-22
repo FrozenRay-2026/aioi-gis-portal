@@ -15,7 +15,7 @@
 
 ## 方式
 
-- データは複製・保存せず、公開先（geospatial.jp）のGeoJSON／FlatGeobuf／COGをブラウザから直接参照します。大容量レイヤはFlatGeobufを表示範囲だけRange取得します。航空写真はCOGをRange取得して描画します。
+- データは複製・保存せず、公開先（geospatial.jp）のGeoJSON／FlatGeobuf／COGを中継（Cloudflare Workers）経由で参照します。中継が使えない場合は直接参照にフォールバックします。大容量レイヤはFlatGeobufを表示範囲だけRange取得します。航空写真はCOGをRange取得して描画します。
 - 図式は各QGISプロジェクトのレイヤ構成・条件色・線種・記号・注記・表示縮尺を抽出して再現しています（各フォルダの `config.json`）。
 - 共通エンジン `assets/gis.js` ＋ データセット別 `config.json`。Leaflet、最大zoom22、背景地図はチェックで乗算重ね、注記・引出線は原則zoom19以上で全表示、同時取得2件制限＋自動再試行。
 
