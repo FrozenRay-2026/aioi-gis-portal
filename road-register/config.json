@@ -651,8 +651,14 @@
        "sizeM": 4.0,
        "opacity": 1.0,
        "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n<svg width=\"100%\" height=\"100%\" viewBox=\"0 0 48 36\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\" xmlns:serif=\"http://www.serif.com/\" style=\"fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;\">\n    <g transform=\"matrix(1.297297,0,0,1.297297,-9.516652,-9.157534)\">\n        <path d=\"M32.459551,28.130479C30.025009,31.885565 25.796698,34.371924 20.992249,34.371924C13.455024,34.371924 7.335753,28.252654 7.335753,20.715428C7.335753,13.178203 13.455024,7.058932 20.992249,7.058932C25.796698,7.058932 30.025009,9.545291 32.459551,13.300378L43.753076,13.300378L43.753076,28.130479L32.459551,28.130479Z\" style=\"fill:rgb(235,235,235);fill-opacity:0;\"/>\n        <path d=\"M32.459551,28.130479C30.025009,31.885565 25.796698,34.371924 20.992249,34.371924C13.455024,34.371924 7.335753,28.252654 7.335753,20.715428C7.335753,13.178203 13.455024,7.058932 20.992249,7.058932C25.796698,7.058932 30.025009,9.545291 32.459551,13.300378L43.753076,13.300378L43.753076,28.130479L32.459551,28.130479ZM32.459551,26.764829L42.387426,26.76483L42.387413,14.666027L32.459551,14.666027C31.996743,14.666027 31.565427,14.43163 31.313658,14.043296C29.122307,10.663312 25.316772,8.424582 20.992249,8.424582C14.208746,8.424582 8.701403,13.931925 8.701403,20.715428C8.701403,27.498931 14.208746,33.006275 20.992249,33.006275C25.316772,33.006275 29.122307,30.767544 31.313658,27.38756C31.565427,26.999226 31.996743,26.764829 32.459551,26.764829Z\" style=\"fill:rgb(136,136,136);\"/>\n    </g>\n</svg>\n",
-       "anchorX": 0,
-       "anchorY": 1
+       "anchor": [
+        0,
+        1
+       ],
+       "rotationExpression": "-90- \"回転角度\"",
+       "rotationField": "回転角度",
+       "rotationSign": -1,
+       "rotationOffset": -90
       },
       "when": {
        "all": [
@@ -681,8 +687,14 @@
        "sizeM": 4.0,
        "opacity": 1.0,
        "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n<svg width=\"100%\" height=\"100%\" viewBox=\"0 0 48 36\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\" xmlns:serif=\"http://www.serif.com/\" style=\"fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;\">\n    <g transform=\"matrix(0,1.536,-1.536,0,61.607777,-29.498033)\">\n        <path d=\"M36.89,32.42L36.89,40.109L24.587,40.109L24.587,32.42L19.204,32.42L30.739,9.351L42.273,32.42L36.89,32.42Z\" style=\"fill:rgb(255,251,79);fill-opacity:0;\"/>\n        <path d=\"M36.89,32.42L36.89,40.109L24.587,40.109L24.587,32.42L19.204,32.42L30.739,9.351L42.273,32.42L36.89,32.42ZM36.89,31.266L40.407,31.266L30.739,11.93L21.071,31.266L24.587,31.266C25.224,31.266 25.74,31.783 25.74,32.42L25.741,38.956L35.737,38.956L35.737,32.42C35.737,31.783 36.253,31.266 36.89,31.266Z\" style=\"fill:rgb(136,136,136);\"/>\n    </g>\n</svg>\n",
-       "anchorX": 2,
-       "anchorY": 1
+       "anchor": [
+        2,
+        1
+       ],
+       "rotationExpression": "-90- \"回転角度\"",
+       "rotationField": "回転角度",
+       "rotationSign": -1,
+       "rotationOffset": -90
       },
       "when": {
        "all": [
