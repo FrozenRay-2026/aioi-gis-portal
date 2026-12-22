@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【非公式】あいおい公開型GIS｜相生市の公開QGISプロジェクトをWebで見る</title>
+<meta name="description" content="相生市が公開するQGISプロジェクト（地形図・都市計画図・道路台帳図・農道台帳図・航空写真・農業集落排水図）の図式を、データを複製せず公開先から直接参照してWebで再現する個人運営・非公式の公開型GIS集です。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+<header>
+  <h1>【非公式】あいおい公開型GIS</h1>
+  <p>相生市の公開QGISプロジェクトを、同じ図式でWeb表示</p>
+</header>
+<main>
+  <p class="notice"><strong>個人運営・非公式</strong>のサイトです。相生市とは無関係です。公式の施設情報ではありません。データは複製・保存せず、公開先から直接参照して表示しています。</p>
+  <div class="cards">
+    <article class="card">
+      <h2><a href="topographic-map/">【非公式】あいおい地形図マップ</a></h2>
+      <p class="dataset">相生市地形図（29レイヤ）</p>
+      <p>相生市内の都市計画基本図と道路・農道現況図を統合した相生市デジタルデータ基盤（地形図）の地物をまとめたデータセットです。</p>
+      <p class="meta">ライセンス：公共データ利用規約第1.0版（PDL1.0）<br>
+      <a href="https://city.himeji.gkan.jp/gkan/dataset/aioitopographic_map" target="_blank" rel="noopener">元データ（カタログ）</a></p>
+    </article>
+    <article class="card">
+      <h2><a href="urban-plan/">【非公式】あいおい都市計画図マップ</a></h2>
+      <p class="dataset">相生市都市計画図（13レイヤ）</p>
+      <p>相生市内の都市計画情報（都市計画施設、用途地域、区画整理等）をまとめたデータセットです。QGIS（3.44）用のプロジェクトファイルも同梱しています。</p>
+      <p class="meta">ライセンス：公共データ利用規約第1.0版（PDL1.0）<br>
+      <a href="https://city.himeji.gkan.jp/gkan/dataset/aioiurbanplan" target="_blank" rel="noopener">元データ（カタログ）</a></p>
+    </article>
+    <article class="card">
+      <h2><a href="road-register/">【非公式】あいおい道路台帳図マップ</a></h2>
+      <p class="dataset">相生市道路台帳図（16レイヤ）</p>
+      <p>相生市内の国道・県道・市道路線と、市道の詳細情報（中心線、幅員、区間、歩道部、道路部、道路敷）をまとめたデータセットです。QGIS（3.44）用のプロジェクトファイルも同梱しています。</p>
+      <p class="meta">ライセンス：公共データ利用規約第1.0版（PDL1.0）<br>
+      <a href="https://city.himeji.gkan.jp/gkan/dataset/aioiroad-register" target="_blank" rel="noopener">元データ（カタログ）</a></p>
+    </article>
+    <article class="card">
+      <h2><a href="farmroad-register/">【非公式】あいおい農道台帳図マップ</a></h2>
+      <p class="dataset">相生市農道台帳図（10レイヤ）</p>
+      <p>相生市内の農道路線と、農道の詳細情報（中心線、幅員、区間、道路部、道路敷）をまとめたデータセットです。QGIS（3.44）用のプロジェクトファイルも同梱しています。</p>
+      <p class="meta">ライセンス：公共データ利用規約第1.0版（PDL1.0）<br>
+      <a href="https://city.himeji.gkan.jp/gkan/dataset/aioifarmroad-register" target="_blank" rel="noopener">元データ（カタログ）</a></p>
+    </article>
+    <article class="card">
+      <h2><a href="orthophoto/">【非公式】あいおい航空写真マップ</a></h2>
+      <p class="dataset">相生市航空写真（2レイヤ）</p>
+      <p>相生市内の航空写真（Cloud Optimized GeoTIFF）です。北部（ortho15_cogN.tif）と南部（ortho15_cogS.tif）の2枚を、公開先から直接参照して表示します（複製・変換なし）。</p>
+      <p class="meta">ライセンス：公共データ利用規約第1.0版（PDL1.0）<br>
+      <a href="https://city.himeji.gkan.jp/gkan/dataset/aioiorthophoto" target="_blank" rel="noopener">元データ（カタログ）</a></p>
+    </article>
+    <article class="card">
+      <h2><a href="https://frozenray-2026.github.io/aioi-rural-sewerage-gis/" target="_blank" rel="noopener">【非公式】あいおい農業集落排水マップ</a></h2>
+      <p class="dataset">相生市農業集落排水図（13レイヤ）</p>
+      <p>人孔・管渠・ます・取付管・処理場の台帳図。条件色・注記回転・流れ方向矢印まで再現。</p>
+      <p class="meta">ライセンス：公共データ利用規約第1.0版（PDL1.0）<br>
+      <a href="https://city.himeji.gkan.jp/gkan/dataset/aioiruralsewerage" target="_blank" rel="noopener">元データ（カタログ）</a></p>
+    </article>
+  </div>
+  <section class="about">
+    <h2>このサイトについて</h2>
+    <p>相生市は、姫路市・播磨圏域連携中枢都市圏オープンデータカタログで、台帳図・計画図などのQGISプロジェクト（qgz）とデータを公開しています。本サイトは、そのうち複数レイヤで構成される図面系データセットについて、QGISプロジェクトのレイヤ構成・条件色・線種・記号・注記をWebで再現した公開型GISです。</p>
+    <p>表示データは公開先（geospatial.jp）のGeoJSON／COGをブラウザから直接参照しており、本サイト側には複製・保存していません。出典とライセンスは各ページに記載しています。</p>
+  </section>
+</main>
+<footer>個人運営・非公式｜相生市とは無関係です｜データは公開先を直接参照</footer>
+</body>
+</html>
