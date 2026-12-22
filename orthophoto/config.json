@@ -11,7 +11,7 @@
   }
  ],
  "datasetTitle": "相生市航空写真",
- "description": "相生市内の航空写真（Cloud Optimized GeoTIFF）です。北部（ortho15_cogN.tif）と南部（ortho15_cogS.tif）の2枚を、公開先から直接参照して表示します（複製・変換なし）。",
+ "description": "相生市内の航空写真（Cloud Optimized GeoTIFF）です。北部（ortho15_cogN.tif）と南部（ortho15_cogS.tif）の2枚を、中継経由で公開先を参照して表示します（複製・変換なし）。",
  "initialView": {
   "lat": 34.817298,
   "lon": 134.474173,
